@@ -1,0 +1,626 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light" />
+    <meta name="description" content="Ar Gelando de Novo — mais de 100 fichas visuais para diagnosticar em 5 minutos por que seu ar-condicionado pinga, cheira mal ou não gela, e resolver em casa só o que é seguro resolver." />
+    <link rel="icon" href="data:," />
+    <title>Ar Gelando de Novo — +100 Fichas Visuais do Ar-Condicionado Split</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Archivo:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <style>
+      :root{
+        --blue:#1c55c4; --blue-dark:#0a2463; --blue-deep:#123a8f;
+        --red:#e8503a; --green:#1faa46; --green-dark:#178a38;
+        --yellow:#ffd21f; --ink:#12275e; --muted:#4a5b82;
+        --bg-soft:#edf3fd; --card-border:#cfdef7; --gold:#f2b01e;
+      }
+      *{box-sizing:border-box}
+      html{scroll-behavior:smooth}
+      body{margin:0;font-family:'Archivo',system-ui,sans-serif;color:var(--ink);background:#fff;-webkit-font-smoothing:antialiased}
+      img{max-width:100%;display:block}
+      h1,h2,h3,.display{font-family:'Oswald',sans-serif;text-transform:uppercase;line-height:1.08;margin:0}
+      button,[role="button"],summary,a.btn{min-height:2.75rem}
+      .wrap{max-width:1060px;margin:0 auto;padding:0 20px}
+      .narrow{max-width:780px;margin:0 auto;padding:0 20px}
+
+      /* top bar */
+      .topbar{background:var(--red);color:#fff;text-align:center;font-weight:800;letter-spacing:.06em;font-size:.85rem;padding:10px 16px;text-transform:uppercase}
+
+      /* hero */
+      .hero{background:var(--blue);color:#fff;text-align:center;padding:34px 0 0;overflow:hidden}
+      .pill{display:inline-flex;align-items:center;gap:8px;background:#fff;color:var(--blue);font-weight:700;font-size:.9rem;padding:9px 20px;border-radius:999px;box-shadow:0 4px 14px rgba(0,0,0,.18)}
+      .hero h1{font-size:clamp(2rem,6vw,3.4rem);font-weight:700;max-width:820px;margin:26px auto 0;text-shadow:0 2px 0 rgba(0,0,0,.12)}
+      .hero h1 .hl{color:var(--yellow)}
+      .hero .sub{font-size:clamp(1.02rem,2.4vw,1.25rem);line-height:1.55;max-width:640px;margin:20px auto 0;color:#e8efff}
+      .hero-img{width:100%;max-width:620px;height:auto;margin:30px auto 0;border-radius:14px;box-shadow:0 24px 60px rgba(0,0,0,.35)}
+      .hero-after{max-width:680px;margin:0 auto;padding:28px 20px 8px;font-size:1.05rem;line-height:1.65;color:#e8efff}
+      .chips{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;max-width:760px;margin:22px auto 0;padding:0 16px}
+      .chip{border:1.5px solid rgba(255,255,255,.55);color:#ffe970;font-weight:600;font-size:.92rem;padding:9px 16px;border-radius:999px;background:rgba(255,255,255,.08)}
+      .chip b{color:#3ddc68;font-weight:800}
+      .btn{display:inline-flex;align-items:center;justify-content:center;background:var(--green);color:#fff;font-family:'Oswald',sans-serif;font-weight:600;text-transform:uppercase;letter-spacing:.03em;font-size:clamp(1.05rem,2.6vw,1.3rem);padding:16px 38px;border-radius:999px;text-decoration:none;box-shadow:0 10px 26px rgba(0,0,0,.28);border:0;cursor:pointer;transition:background .15s ease,transform .15s ease}
+      .btn:hover{background:var(--green-dark)}
+      .btn:active{transform:scale(.98)}
+      .hero .btn{margin-top:30px}
+      .micro{font-size:.92rem;color:#dbe7ff;margin:14px 0 0}
+      .hero-wave{display:block;width:100%;height:44px;margin-top:34px}
+
+      /* marquee */
+      .marquee{border-bottom:1px solid var(--card-border);overflow:hidden;padding:14px 0;background:#fff}
+      .marquee-track{display:flex;gap:0;width:max-content;animation:scroll 30s linear infinite}
+      .marquee span{font-family:'Oswald',sans-serif;font-weight:600;text-transform:uppercase;color:var(--blue-dark);font-size:.95rem;white-space:nowrap;padding:0 14px}
+      .marquee i{color:var(--red);font-style:normal;font-weight:700}
+      @keyframes scroll{to{transform:translateX(-50%)}}
+      @media (prefers-reduced-motion: reduce){.marquee-track{animation:none}html{scroll-behavior:auto}}
+
+      section{padding:64px 0}
+      .sec-head{text-align:center;max-width:720px;margin:0 auto 40px;padding:0 20px}
+      .sec-head h2{font-size:clamp(1.7rem,4.6vw,2.5rem);color:var(--blue-dark);font-weight:700}
+      .sec-head p{color:var(--muted);font-size:1.05rem;line-height:1.6;margin:14px 0 0}
+
+      /* fichas gallery */
+      .fichas{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+      .ficha{background:#fff;border:1px solid var(--card-border);border-radius:10px;overflow:hidden;box-shadow:0 6px 18px rgba(18,39,94,.08);cursor:pointer;text-align:left;padding:0;font-family:inherit;width:100%}
+      .ficha:hover{box-shadow:0 12px 28px rgba(18,39,94,.16)}
+      .ficha .f-top{background:var(--blue-dark);color:#fff;padding:10px 12px}
+      .ficha .f-top small{display:block;font-size:.62rem;letter-spacing:.12em;color:#9db9f2;font-weight:700;text-transform:uppercase}
+      .ficha .f-top strong{font-family:'Oswald',sans-serif;font-size:.92rem;text-transform:uppercase;line-height:1.2;display:block;margin-top:2px}
+      .ficha img{width:100%;height:150px;object-fit:cover}
+      .ficha .f-top{display:block}.ficha .f-steps{display:block;padding:10px 12px 4px}.ficha .f-foot{display:block}
+      .ficha .f-steps .fs-line{margin:0 0 7px;font-size:.8rem;line-height:1.45;color:var(--ink);display:flex;gap:7px;text-align:left}
+      .ficha .f-steps b{color:var(--blue);flex:none}
+      .ficha .f-foot{margin:6px 12px 12px;background:var(--bg-soft);border-radius:6px;padding:8px 10px;font-size:.74rem;font-weight:700;color:var(--blue-dark)}
+      .ficha .f-foot span{color:var(--red)}
+
+      /* sintomas */
+      .sintomas{background:var(--bg-soft)}
+      .sint-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+      .sint{background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 10px 26px rgba(18,39,94,.10)}
+      .sint img{width:100%;height:210px;object-fit:cover}
+      .sint .s-body{padding:20px 22px 24px}
+      .sint .tag{display:inline-block;background:#fdeae7;color:#c23a26;font-weight:800;font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;padding:5px 10px;border-radius:6px}
+      .sint h3{font-size:1.35rem;color:var(--blue-dark);margin:12px 0 8px}
+      .sint p{margin:0;color:var(--muted);line-height:1.6;font-size:.97rem}
+      .sint p strong{color:var(--ink)}
+
+      /* dores */
+      .dores{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+      .dor{background:#fff;border:1px solid var(--card-border);border-left:5px solid var(--red);border-radius:10px;padding:20px;box-shadow:0 6px 16px rgba(18,39,94,.06);font-weight:600;line-height:1.5;font-size:.99rem}
+      .dor img{width:100%;height:130px;object-fit:cover;border-radius:6px;margin-bottom:14px}
+      .fecho{text-align:center;font-weight:800;font-size:1.12rem;margin:34px auto 0;max-width:720px;line-height:1.55}
+
+      /* diagnostico steps */
+      .diag{background:var(--blue-dark);color:#fff}
+      .diag .sec-head h2{color:#fff}
+      .diag .sec-head p{color:#b9cdf5}
+      .steps{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
+      .step{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.16);border-radius:12px;padding:16px}
+      .step .num{font-family:'Oswald',sans-serif;font-size:1.9rem;color:var(--yellow);font-weight:700;line-height:1}
+      .step h3{font-size:1rem;margin:10px 0 8px;color:#fff}
+      .step p{margin:0;font-size:.88rem;line-height:1.55;color:#c9d9fa}
+      .diag .alerta{margin:26px auto 0;max-width:820px;background:#fff3cd;border:1px solid #f0d48a;color:#6b5410;border-radius:10px;padding:16px 20px;font-size:.95rem;line-height:1.6}
+      .diag .alerta strong{color:#8a2c1d}
+
+      /* limpeza segura */
+      .limpeza-grid{display:grid;grid-template-columns:1fr 1fr;gap:26px;align-items:start}
+      .limpeza-grid figure{margin:0}
+      .limpeza-grid figure img{border-radius:12px;width:100%;height:250px;object-fit:cover;box-shadow:0 10px 24px rgba(18,39,94,.14)}
+      .limpeza-grid figcaption{font-size:.85rem;color:var(--muted);margin-top:8px;line-height:1.5}
+      ol.passos{margin:0;padding:0;list-style:none;counter-reset:p}
+      ol.passos li{counter-increment:p;display:flex;gap:14px;padding:13px 0;border-bottom:1px solid var(--card-border);line-height:1.55;font-size:.99rem}
+      ol.passos li:last-child{border-bottom:0}
+      ol.passos li::before{content:counter(p);flex:none;width:30px;height:30px;border-radius:50%;background:var(--blue);color:#fff;font-family:'Oswald',sans-serif;font-weight:600;display:flex;align-items:center;justify-content:center;font-size:.95rem}
+      .nunca{background:#fdeae7;border:1px solid #f3b8ae;border-radius:12px;padding:18px 20px;margin-top:8px}
+      .nunca h3{color:#b03322;font-size:1.05rem;margin-bottom:8px}
+      .nunca p{margin:0;line-height:1.6;font-size:.95rem;color:#5c2a20}
+
+      /* modulos */
+      .mods{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+      .mod{background:#fff;border:1px solid var(--card-border);border-radius:12px;padding:24px;box-shadow:0 8px 20px rgba(18,39,94,.07)}
+      .mod .mod-img{width:100%;height:150px;object-fit:cover;border-radius:8px;margin-bottom:16px}
+      .mod h3{color:var(--blue);font-size:1.15rem}
+      .mod .sub2{color:var(--muted);font-size:.93rem;margin:8px 0 14px}
+      .mod ul{list-style:none;margin:0;padding:0}
+      .mod li{padding:7px 0 7px 26px;position:relative;font-size:.96rem;line-height:1.45}
+      .mod li::before{content:"✓";position:absolute;left:0;color:var(--green);font-weight:800}
+
+      /* oferta */
+      .oferta{background:var(--blue);color:#fff;text-align:center}
+      .oferta h2{color:#fff;font-size:clamp(1.8rem,5vw,2.6rem)}
+      .oferta .sec-head p{color:#dbe7ff}
+      .price-card{background:#fff;color:var(--ink);border-radius:16px;max-width:480px;margin:0 auto;padding:30px 30px 34px;box-shadow:0 26px 60px rgba(0,0,0,.35);text-align:left}
+      .price-card h3{color:var(--blue);text-align:center;font-size:1.25rem}
+      .price-card ul{list-style:none;margin:20px 0 0;padding:0}
+      .price-card li{padding:10px 0 10px 28px;position:relative;border-bottom:1px solid var(--card-border);font-size:.97rem;line-height:1.45}
+      .price-card li::before{content:"✓";position:absolute;left:2px;color:var(--green);font-weight:800}
+      .price-card li.hl{font-weight:800}
+      .anchor-note{text-align:center;color:var(--muted);font-size:.92rem;line-height:1.55;margin:20px 0 0}
+      .anchor-note s{color:#c23a26}
+      .price{text-align:center;font-family:'Oswald',sans-serif;font-size:3.2rem;font-weight:700;color:var(--green);line-height:1;margin:14px 0 2px}
+      .price small{display:block;font-family:'Archivo',sans-serif;font-size:.85rem;color:var(--muted);font-weight:500}
+      .price-card .btn{width:100%;margin-top:18px;font-size:1.15rem}
+
+      /* garantia */
+      .garantia{background:var(--bg-soft)}
+      .garantia .inner{display:flex;gap:30px;align-items:center;max-width:820px;margin:0 auto;padding:0 20px}
+      .selo-img{flex:none;width:150px;height:auto}
+      .garantia h2{font-size:clamp(1.5rem,4vw,2.1rem);color:var(--blue-dark)}
+      .garantia p{color:var(--muted);line-height:1.65;margin:12px 0 0}
+
+      /* faq */
+      .faq details{border:1px solid var(--card-border);border-radius:10px;margin-bottom:12px;background:#fff;overflow:hidden}
+      .faq summary{cursor:pointer;padding:18px 20px;font-weight:700;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:14px;font-size:1rem}
+      .faq summary::-webkit-details-marker{display:none}
+      .faq summary::after{content:"+";color:var(--blue);font-size:1.4rem;font-weight:800;flex:none}
+      .faq details[open ] summary::after{content:"–"}
+      .faq .a{padding:0 20px 18px;color:var(--muted);line-height:1.65;font-size:.97rem}
+
+      footer{background:#081a45;color:#aebfe8;text-align:center;padding:34px 20px;font-size:.85rem;line-height:1.7}
+      footer strong{color:#fff}
+
+      /* lightbox */
+      .lb{position:fixed;inset:0;background:rgba(6,18,48,.88);display:none;align-items:center;justify-content:center;padding:18px;z-index:50}
+      .lb.open{display:flex}
+      .lb-box{background:#fff;border-radius:14px;max-width:520px;width:100%;max-height:92vh;overflow:auto}
+      .lb-box img{width:100%;max-height:46vh;object-fit:cover}
+      .lb-body{padding:20px 22px 24px}
+      .lb-body h3{color:var(--blue-dark);font-size:1.3rem}
+      .lb-body p{color:var(--muted);line-height:1.6;font-size:.96rem}
+      .lb-close{width:100%;margin-top:8px}
+      .toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(20px);background:var(--blue-dark);color:#fff;padding:14px 20px;border-radius:10px;font-size:.92rem;line-height:1.5;max-width:min(92vw,480px);text-align:center;opacity:0;pointer-events:none;transition:opacity .25s ease,transform .25s ease;z-index:60;box-shadow:0 16px 40px rgba(0,0,0,.35)}
+      .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+      @media (max-width:900px){
+        .fichas{grid-template-columns:repeat(2,1fr)}
+        .steps{grid-template-columns:repeat(2,1fr)}
+        .steps .step:last-child{grid-column:1/-1}
+      }
+      @media (max-width:680px){
+        section{padding:48px 0}
+        .sint-grid,.dores,.mods{grid-template-columns:1fr}
+        .limpeza-grid{grid-template-columns:1fr}
+        .fichas{grid-template-columns:1fr 1fr;gap:12px}
+        .ficha img{height:110px}
+        .garantia .inner{flex-direction:column;text-align:center}
+        .hero-img{border-radius:10px}
+      }
+    </style>
+  </head>
+  <body>
+    <div class="topbar">⚡ Oferta especial de lançamento</div>
+
+    <header class="hero">
+      <div class="wrap">
+        <span class="pill">🔒 Compra 100% segura e protegida</span>
+        <h1>Seu ar <span class="hl">gelando de novo</span>, sem adivinhar o problema e sem depender de técnico</h1>
+        <p class="sub">Mais de 100 fichas visuais para diagnosticar em 5 minutos por que o ar pinga, cheira mal ou não gela — e resolver em casa só o que é seguro resolver.</p>
+        <img class="hero-img" src="img/ar-01.jpg" alt="Banner do Ar Gelando de Novo: mão segurando o manual cercado por fichas visuais com fotos reais — ar pingando, filtro sujo sendo retirado, filtro sendo lavado, bobina com mofo e controle do ar-condicionado" width="1240" height="1308" />
+        <p class="micro" style="margin-top:12px">Produto digital: você recebe as fichas no celular, prontas para consultar ou imprimir — nenhum exemplar físico é enviado.</p>
+        <p class="hero-after">Você vai receber mais de 100 fichas ilustradas, de uma página cada, mostrando, entre outros temas, como diagnosticar o pinga-pinga, identificar o cheiro de mofo, conferir o modo do controle, limpar o filtro com segurança e montar sua rotina de 15 em 15 dias. Sem termo técnico complicado: é só abrir, seguir os passos e conferir o resultado.</p>
+        <div class="chips">
+          <span class="chip"><b>✓</b> Fotos reais e diagramas explicativos</span>
+          <span class="chip"><b>✓</b> Passo a passo numerado</span>
+          <span class="chip"><b>✓</b> Diagnóstico em 5 minutos</span>
+          <span class="chip"><b>✓</b> Do sintoma à causa provável</span>
+          <span class="chip"><b>✓</b> Limpeza segura do filtro</span>
+          <span class="chip"><b>✓</b> +100 fichas para consultar quando precisar</span>
+        </div>
+        <a class="btn" href="#oferta">Quero receber as fichas visuais</a>
+        <p class="micro">⚡ Acesso digital imediato após a confirmação do pagamento</p>
+      </div>
+      <svg class="hero-wave" viewBox="0 0 1440 44" preserveAspectRatio="none" aria-hidden="true"><path d="M0,44 L0,26 Q360,0 720,14 T1440,8 L1440,44 Z" fill="#ffffff"/></svg>
+    </header>
+
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-track" id="marqueeTrack">
+        <span>Diagnóstico em 5 minutos</span><i>+</i><span>Passo a passo numerado</span><i>+</i><span>Fotos reais das dores reais</span><i>+</i><span>Limpeza segura do filtro</span><i>+</i><span>Checklist de 15 em 15 dias</span><i>+</i><span>Quando chamar o técnico</span><i>+</i><span>Quadro de consulta rápida</span><i>+</i>
+      </div>
+    </div>
+
+    <section aria-labelledby="fichas-t">
+      <div class="sec-head">
+        <h2 id="fichas-t">Veja por dentro das fichas</h2>
+        <p>Algumas das mais de 100 fichas do Ar Gelando de Novo. Cada ficha cabe em uma página e responde a uma pergunta: o que fazer, em que ordem e como saber se deu certo. Toque para ampliar.</p>
+      </div>
+      <div class="wrap">
+        <div class="fichas" id="fichasGrid">
+          <button class="ficha" type="button" data-title="Por que o ar pinga?" data-desc="Pingar quase nunca é defeito grave: na maioria dos casos é dreno entupido, bandeja suja ou filtro tão sujo que a água condensa onde não devia. A ficha mostra como diferenciar cada causa olhando onde a água aparece — e o que dá para resolver em casa.">
+            <span class="f-top"><small>Ar Gelando de Novo · Sintomas</small><strong>Por que o ar pinga?</strong></span>
+            <img src="img/ar-02.jpg" alt="Ar-condicionado split pingando água na parede" loading="lazy" />
+            <span class="f-steps">
+              <span class="fs-line"><b>1.</b> Veja de onde a água sai: aleta, canto ou meio do aparelho</span>
+              <span class="fs-line"><b>2.</b> Confira o filtro: sujo, ele força a condensação errada</span>
+              <span class="fs-line"><b>3.</b> Dreno entupido é a causa nº 1 — saiba reconhecer</span>
+            </span>
+            <span class="f-foot">Consulta rápida: <span>dreno · bandeja · filtro</span></span>
+          </button>
+
+          <button class="ficha" type="button" data-title="Filtro entupido: o vilão nº 1" data-desc="Um filtro coberto de poeira pode cortar o fluxo de ar pela metade: o aparelho venta fraco, gela pouco, força o compressor e ainda joga poeira no ambiente. A ficha mostra o nível de sujeira em que a limpeza deixa de ser opcional.">
+            <span class="f-top"><small>Ar Gelando de Novo · Filtro</small><strong>Filtro entupido: o vilão nº 1</strong></span>
+            <img src="img/ar-03.jpg" alt="Filtro de ar-condicionado completamente coberto de poeira cinza" loading="lazy" style="object-position:left center" />
+            <span class="f-steps">
+              <span class="fs-line"><b>1.</b> Compare seu filtro com as fotos de referência</span>
+              <span class="fs-line"><b>2.</b> Entenda por que ele derruba a gelada</span>
+              <span class="fs-line"><b>3.</b> Decida: lavar agora ou já passou da hora</span>
+            </span>
+            <span class="f-foot">Consulta rápida: <span>sujeira visível = lavar hoje</span></span>
+          </button>
+
+          <button class="ficha" type="button" data-title="Como retirar o filtro sem quebrar" data-desc="A tampa do split abre para cima e o filtro sai deslizando — sem força e sem ferramenta. A ficha mostra onde apoiar a mão, o ângulo certo e o erro que quebra a trava plástica em aparelhos mais antigos.">
+            <span class="f-top"><small>Ar Gelando de Novo · Filtro</small><strong>Como retirar o filtro sem quebrar</strong></span>
+            <img src="img/ar-04.jpg" alt="Mãos retirando o filtro de um ar-condicionado split aberto" loading="lazy" />
+            <span class="f-steps">
+              <span class="fs-line"><b>1.</b> Desligue no disjuntor antes de abrir</span>
+              <span class="fs-line"><b>2.</b> Levante a tampa frontal com as duas mãos</span>
+              <span class="fs-line"><b>3.</b> Puxe o filtro para baixo, deslizando</span>
+            </span>
+            <span class="f-foot">Consulta rápida: <span>sem força, sem ferramenta</span></span>
+          </button>
+
+          <button class="ficha" type="button" data-title="Como lavar o filtro do jeito certo" data-desc="Água morna, detergente neutro e nada de escova dura nem água quente: a ficha traz a lavagem completa, o enxágue contra o fluxo do ar e a secagem à sombra — filtro que volta úmido ou torto pelo sol vira fonte de cheiro.">
+            <span class="f-top"><small>Ar Gelando de Novo · Limpeza</small><strong>Como lavar o filtro do jeito certo</strong></span>
+            <img src="img/ar-05.jpg" alt="Filtros de ar-condicionado sendo lavados com água no tanque" loading="lazy" />
+            <span class="f-steps">
+              <span class="fs-line"><b>1.</b> Lave com água morna e detergente neutro</span>
+              <span class="fs-line"><b>2.</b> Enxágue no sentido contrário ao do ar</span>
+              <span class="fs-line"><b>3.</b> Seque à sombra, nunca no sol</span>
+            </span>
+            <span class="f-foot">Consulta rápida: <span>só recoloque 100% seco</span></span>
+          </button>
+
+          <button class="ficha" type="button" data-title="Cheiro de mofo: de onde vem" data-desc="Aquele cheiro de pano úmido ao ligar é fungo e sujeira acumulados na serpentina e na bandeja. Lavar só o filtro ajuda, mas não resolve tudo — a ficha mostra como identificar a origem e quando o caso é de higienização profissional.">
+            <span class="f-top"><small>Ar Gelando de Novo · Sintomas</small><strong>Cheiro de mofo: de onde vem</strong></span>
+            <img src="img/ar-06.jpg" alt="Interior de ar-condicionado com mofo preto na serpentina e na turbina" loading="lazy" />
+            <span class="f-steps">
+              <span class="fs-line"><b>1.</b> Cheiro ao ligar = fungo na parte interna</span>
+              <span class="fs-line"><b>2.</b> Filtro limpo reduz, mas não elimina</span>
+              <span class="fs-line"><b>3.</b> Saiba quando vira caso de técnico</span>
+            </span>
+            <span class="f-foot">Consulta rápida: <span>cheiro forte = higienização</span></span>
+          </button>
+
+          <button class="ficha" type="button" data-title="Modo certo no controle" data-desc="Muita 'falta de gás' é só o aparelho no modo errado: ventilação, desumidificar ou automático. A ficha decifra os símbolos do controle — floco de neve, gota, sol e hélice — e a faixa de temperatura que gela sem disparar a conta.">
+            <span class="f-top"><small>Ar Gelando de Novo · Controle</small><strong>Modo certo no controle</strong></span>
+            <img src="img/ar-07.jpg" alt="Mão segurando o controle remoto do ar-condicionado marcando 25 graus" loading="lazy" />
+            <span class="f-steps">
+              <span class="fs-line"><b>1.</b> Gelar é o floco de neve (COOL)</span>
+              <span class="fs-line"><b>2.</b> Gota é desumidificar, não gelar</span>
+              <span class="fs-line"><b>3.</b> 23–25 °C: conforto sem susto na conta</span>
+            </span>
+            <span class="f-foot">Consulta rápida: <span>❄ COOL · 💧 DRY · ☀ HEAT</span></span>
+          </button>
+
+          <button class="ficha" type="button" data-title="Condensadora bloqueada não gela" data-desc="A unidade externa precisa respirar: folha, poeira, caixa ou planta encostada sufocam a troca de calor e o ar para de gelar justamente no dia mais quente. A ficha mostra as distâncias mínimas e a limpeza externa segura.">
+            <span class="f-top"><small>Ar Gelando de Novo · Parte externa</small><strong>Condensadora bloqueada não gela</strong></span>
+            <img src="img/ar-08.jpg" alt="Unidade condensadora de ar-condicionado instalada na parede externa" loading="lazy" />
+            <span class="f-steps">
+              <span class="fs-line"><b>1.</b> Confira o espaço livre ao redor</span>
+              <span class="fs-line"><b>2.</b> Tire folhas e poeira da grade</span>
+              <span class="fs-line"><b>3.</b> Nada de cobrir ou encaixotar a unidade</span>
+            </span>
+            <span class="f-foot">Consulta rápida: <span>ar livre = troca de calor</span></span>
+          </button>
+
+          <button class="ficha" type="button" data-title="Quando é hora do técnico" data-desc="Gás, placa eletrônica, serpentina e dreno interno não são serviço de morador: água no lugar errado queima a placa. A ficha lista os sinais de pare agora — e como conversar com o técnico sem cair no golpe da 'recarga de gás' desnecessária.">
+            <span class="f-top"><small>Ar Gelando de Novo · Segurança</small><strong>Quando é hora do técnico</strong></span>
+            <img src="img/ar-09.jpg" alt="Técnico fazendo a limpeza interna de um ar-condicionado split" loading="lazy" />
+            <span class="f-steps">
+              <span class="fs-line"><b>1.</b> Gelo na tubulação ou no aparelho</span>
+              <span class="fs-line"><b>2.</b> Disjuntor desarmando ou cheiro de queimado</span>
+              <span class="fs-line"><b>3.</b> Gás não 'acaba': se falta, há vazamento</span>
+            </span>
+            <span class="f-foot">Consulta rápida: <span>pare e chame um técnico</span></span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section class="sintomas" aria-labelledby="sint-t">
+      <div class="sec-head">
+        <h2 id="sint-t">Os 3 sintomas que o manual resolve</h2>
+        <p>São as três dores que aparecem em todo verão. Para cada uma, você descobre a causa provável em minutos — antes de pagar qualquer visita.</p>
+      </div>
+      <div class="wrap">
+        <div class="sint-grid">
+          <article class="sint">
+            <img src="img/ar-02.jpg" alt="Ar-condicionado split pingando água e molhando a parede" loading="lazy" />
+            <div class="s-body">
+              <span class="tag">Sintoma 1 · Pinga</span>
+              <h3>“Seu ar está pingando na parede? Não é defeito. É sujeira.”</h3>
+              <p>Na maioria dos casos é <strong>dreno entupido ou sujeira acumulada</strong> — e o filtro sujo piora tudo. Antes de pagar de R$ 179 a R$ 249 para o técnico, descubra em 5 minutos se é isso.</p>
+            </div>
+          </article>
+          <article class="sint">
+            <img src="img/ar-06.jpg" alt="Serpentina de ar-condicionado tomada por mofo preto" loading="lazy" />
+            <div class="s-body">
+              <span class="tag">Sintoma 2 · Cheiro</span>
+              <h3>“Seu ar cheira a mofo quando liga? Você respira isso a noite toda.”</h3>
+              <p>O cheiro é <strong>fungo na parte interna</strong>. O manual mostra o que limpar em casa e quando é hora do técnico — principalmente se tem <strong>criança com rinite</strong> em casa.</p>
+            </div>
+          </article>
+          <article class="sint">
+            <img src="img/ar-10.jpg" alt="Homem suando em casa, sofrendo com o calor diante de um ventilador" loading="lazy" />
+            <div class="s-body">
+              <span class="tag">Sintoma 3 · Não gela</span>
+              <h3>“O ar está ligado, ventando, e o quarto continua quente?”</h3>
+              <p>Antes de falar em gás, confira <strong>modo do controle, filtro e condensadora</strong>. Gás não acaba sozinho: se falta, tem vazamento — e o manual mostra como não cair nessa.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="dores-t">
+      <div class="sec-head">
+        <h2 id="dores-t">Isso acontece com você?</h2>
+        <p>Ter ar-condicionado parece simples até o verão chegar.</p>
+      </div>
+      <div class="wrap">
+        <div class="dores">
+          <div class="dor"><img src="img/ar-02.jpg" alt="" loading="lazy" />O ar está pingando na parede, manchando a pintura e molhando o chão.</div>
+          <div class="dor"><img src="img/ar-06.jpg" alt="" loading="lazy" />Você liga o ar e sobe um cheiro de mofo que toma o quarto inteiro.</div>
+          <div class="dor"><img src="img/ar-10.jpg" alt="" loading="lazy" />O ar venta, venta… e o quarto continua quente no dia em que você mais precisa.</div>
+          <div class="dor">Paga de R$ 179 a R$ 249 por visita de técnico e fica refém da agenda dele — no auge do verão, a espera passa de uma semana.</div>
+          <div class="dor">Tem medo de abrir o aparelho para limpar e acabar queimando a placa.</div>
+          <div class="dor">Já ouviu que “é só o gás” e quase pagou por uma recarga que não resolvia nada.</div>
+        </div>
+        <p class="fecho">O problema não é falta de esforço — nem o aparelho. É falta de um diagnóstico claro, visual e na ordem certa.</p>
+      </div>
+    </section>
+
+    <section class="diag" aria-labelledby="diag-t">
+      <div class="sec-head">
+        <h2 id="diag-t">O diagnóstico de 5 minutos</h2>
+        <p>É a primeira ficha do manual — e a que mais economiza dinheiro. Cinco conferências, nesta ordem, antes de chamar qualquer pessoa.</p>
+      </div>
+      <div class="wrap">
+        <div class="steps">
+          <div class="step"><span class="num">1</span><h3>Modo do controle</h3><p>Está no floco de neve (COOL)? Modo ventilação ou desumidificar não gela — e é o erro mais comum de todos.</p></div>
+          <div class="step"><span class="num">2</span><h3>Filtro</h3><p>Abra a tampa e olhe o filtro contra a luz. Se não passa luz, não passa ar: é lavar antes de qualquer outra conclusão.</p></div>
+          <div class="step"><span class="num">3</span><h3>Saída de ar</h3><p>Passe a mão na aleta: o ar sai forte ou fraco? Sai frio ou só vento? Isso separa problema simples de problema interno.</p></div>
+          <div class="step"><span class="num">4</span><h3>Condensadora</h3><p>Lá fora, a unidade está ligada e com espaço livre? Grade tomada de poeira e folha sufoca a troca de calor.</p></div>
+          <div class="step"><span class="num">5</span><h3>Sinais de pare</h3><p>Gelo na tubulação, disjuntor desarmando, cheiro de queimado ou água perto da placa: pare tudo e chame o técnico.</p></div>
+        </div>
+        <div class="alerta"><strong>Regra de ouro do manual:</strong> gás refrigerante não é consumível — ele circula em circuito fechado. Se o técnico disser que “o gás acabou” sem procurar vazamento, desconfie: ou há vazamento, ou a causa é outra.</div>
+      </div>
+    </section>
+
+    <section aria-labelledby="limp-t">
+      <div class="sec-head">
+        <h2 id="limp-t">A limpeza segura do filtro, passo a passo</h2>
+        <p>É a única limpeza que o morador faz com as próprias mãos — e é a que resolve a maior parte dos casos de “não gela” e “venta fraco”. O filtro deve ser limpo a cada 15 a 30 dias no verão.</p>
+      </div>
+      <div class="wrap">
+        <div class="limpeza-grid">
+          <div>
+            <figure>
+              <img src="img/ar-11.jpg" alt="Mãos segurando um filtro de ar-condicionado coberto de poeira, retirado do aparelho" loading="lazy" />
+              <figcaption>Isso é um filtro pedindo socorro: poeira acumulada bloqueia o ar, força o aparelho e espalha sujeira no ambiente.</figcaption>
+            </figure>
+            <figure style="margin-top:22px">
+              <img src="img/ar-05.jpg" alt="Filtros sendo lavados com água corrente e detergente neutro" loading="lazy" />
+              <figcaption>A lavagem certa: água morna e detergente neutro. Depois, secagem completa à sombra antes de recolocar.</figcaption>
+            </figure>
+          </div>
+          <div>
+            <ol class="passos">
+              <li><span><strong>Desligue no disjuntor.</strong> Não basta o controle remoto: corte a energia do aparelho antes de abrir qualquer tampa.</span></li>
+              <li><span><strong>Abra a tampa frontal</strong> levantando pelas laterais, com as duas mãos, até travar.</span></li>
+              <li><span><strong>Retire os filtros</strong> puxando para baixo, deslizando — sem forçar as travas.</span></li>
+              <li><span><strong>Lave com água morna e detergente neutro.</strong> Sujeira pesada sai com uma escova macia, sem esfregar com força.</span></li>
+              <li><span><strong>Enxágue e deixe secar à sombra</strong> até ficar 100% seco. Filtro úmido volta cheirando a mofo.</span></li>
+              <li><span><strong>Recoloque, feche a tampa e religue.</strong> Confira a força do vento: a diferença aparece na hora.</span></li>
+            </ol>
+            <div class="nunca">
+              <h3>⚠ O que você nunca faz em casa</h3>
+              <p>Nada de jogar água dentro do aparelho, molhar a placa eletrônica ou a serpentina, abrir a tubulação ou “completar o gás”. Isso é higienização profunda e serviço técnico — custa de R$ 179 a R$ 249, envolve equipamento próprio e, feito errado, queima a placa. O manual te ensina a reconhecer exatamente onde fica essa fronteira.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="mod-t" style="padding-top:10px">
+      <div class="sec-head">
+        <h2 id="mod-t">As fichas visuais possuem:</h2>
+        <p>Mais de 100 fichas organizadas em módulos, do diagnóstico do sintoma à rotina de manutenção. Veja alguns dos temas:</p>
+      </div>
+      <div class="wrap">
+        <div class="mods">
+          <div class="mod">
+            <img class="mod-img" src="img/ar-02.jpg" alt="Ar-condicionado split pingando água na parede" loading="lazy" />
+            <h3>Módulo 1 — Diagnosticar o sintoma</h3>
+            <p class="sub2">Descubra a causa antes de gastar</p>
+            <ul>
+              <li>Por que o ar pinga: dreno, bandeja ou filtro</li>
+              <li>Cheiro de mofo: de onde vem</li>
+              <li>Não gela: as 5 causas prováveis, em ordem</li>
+              <li>Ruídos estranhos: o que cada um indica</li>
+              <li>E outras fichas do módulo</li>
+            </ul>
+          </div>
+          <div class="mod">
+            <img class="mod-img" src="img/ar-05.jpg" alt="Filtros de ar-condicionado sendo lavados com água no tanque" loading="lazy" />
+            <h3>Módulo 2 — Filtro e limpeza segura</h3>
+            <p class="sub2">O que suas mãos podem fazer</p>
+            <ul>
+              <li>Como retirar o filtro sem quebrar</li>
+              <li>Como lavar e secar do jeito certo</li>
+              <li>Limpeza externa da tampa e das aletas</li>
+              <li>A fronteira: o que é só do técnico</li>
+              <li>E outras fichas do módulo</li>
+            </ul>
+          </div>
+          <div class="mod">
+            <img class="mod-img" src="img/ar-07.jpg" alt="Mão segurando o controle remoto do ar-condicionado" loading="lazy" />
+            <h3>Módulo 3 — Controle, modos e condensadora</h3>
+            <p class="sub2">Ajuste certo, gelada certa</p>
+            <ul>
+              <li>Os símbolos do controle, decifrados</li>
+              <li>Temperatura ideal sem disparar a conta</li>
+              <li>Condensadora: espaço, grade e poeira</li>
+              <li>Timer e modo sono sem erro</li>
+              <li>E outras fichas do módulo</li>
+            </ul>
+          </div>
+          <div class="mod">
+            <img class="mod-img" src="img/ar-09.jpg" alt="Técnico fazendo a limpeza interna de um ar-condicionado split" loading="lazy" />
+            <h3>Módulo 4 — Manter e saber a hora do técnico</h3>
+            <p class="sub2">Rotina simples, aparelho protegido</p>
+            <ul>
+              <li>Checklist de 15 em 15 dias</li>
+              <li>Sinais de alerta: gelo, cheiro de queimado, disjuntor</li>
+              <li>O golpe da “recarga de gás”, explicado</li>
+              <li>Como pedir orçamento sem ser enrolado</li>
+              <li>E outras fichas do módulo</li>
+            </ul>
+          </div>
+          <div class="mod">
+            <img class="mod-img" src="img/ar-12.jpg" alt="Criança espirrando com lenço no nariz, em casa" loading="lazy" />
+            <h3>Bônus — Ar limpo para quem tem rinite</h3>
+            <p class="sub2">Para casas com criança e alérgicos</p>
+            <ul>
+              <li>Poeira e fungo no ar: o que o filtro segura</li>
+              <li>Rotina reforçada para quartos de criança</li>
+              <li>Quando o cheiro indica higienização urgente</li>
+              <li>E outras fichas do módulo</li>
+            </ul>
+          </div>
+          <div class="mod">
+            <img class="mod-img" src="img/ar-13.jpg" alt="Família dormindo confortavelmente em quarto com ar-condicionado ligado" loading="lazy" />
+            <h3>Bônus — Dormir no gelado, sem susto</h3>
+            <p class="sub2">Conforto a noite toda</p>
+            <ul>
+              <li>Modo sono e timer configurados certo</li>
+              <li>Temperatura da madrugada sem acordar com frio</li>
+              <li>Ruído à noite: o que é normal e o que não é</li>
+              <li>E outras fichas do módulo</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="oferta" id="oferta" aria-labelledby="oferta-t">
+      <div class="sec-head">
+        <h2 id="oferta-t">Tudo o que você vai receber</h2>
+        <p>Tudo foi organizado para ser simples e fácil de aplicar. Você abre a ficha e pode começar a agir.</p>
+      </div>
+      <div class="wrap">
+        <div class="price-card">
+          <h3>Ar Gelando de Novo — Fichas Visuais do Split</h3>
+          <ul>
+            <li class="hl">Mais de 100 fichas visuais, incluindo:</li>
+            <li>Diagnóstico de 5 minutos: pinga, cheiro e não gela</li>
+            <li>Por que o ar pinga — e como identificar a causa</li>
+            <li>Cheiro de mofo: origem e solução de cada caso</li>
+            <li>Como retirar, lavar e secar o filtro com segurança</li>
+            <li>Os símbolos do controle, decifrados</li>
+            <li>Condensadora: limpeza externa e espaço livre</li>
+            <li>Checklist de manutenção de 15 em 15 dias</li>
+            <li>Sinais de alerta: quando parar e chamar o técnico</li>
+            <li>Como não cair no golpe da “recarga de gás”</li>
+            <li>Quadro de consulta rápida em cada ficha</li>
+            <li>Acesso imediato, para consultar no celular ou imprimir</li>
+          </ul>
+          <p class="anchor-note">Uma única higienização com técnico custa <s>de R$ 179 a R$ 249</s> por aparelho. O diagnóstico que evita a visita desnecessária custa:</p>
+          <p class="price">R$ 27,90<small>Pagamento único · Garantia incondicional de 7 dias</small></p>
+          <a class="btn" href="https://pay.cakto.com.br/to7rrnb_1420004" id="ctaFinal" target="_blank" rel="noopener noreferrer">Garantir meu manual agora</a>
+          <p style="text-align:center;color:var(--muted);font-size:.88rem;margin:14px 0 0">Pagamento seguro via Cakto · Acesso imediato após a confirmação</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="garantia" aria-labelledby="gar-t">
+      <div class="inner">
+        <img class="selo-img" src="img/ar-14.svg" alt="Selo de garantia de 7 dias" width="150" height="141" />
+        <div>
+          <h2 id="gar-t">Garantia de 7 dias — zero risco para você</h2>
+          <p>Acesse as fichas, faça o diagnóstico no seu aparelho e confira. Se por qualquer motivo você sentir que não era o que esperava, é só pedir o reembolso dentro de 7 dias. Sem perguntas e sem burocracia.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="faq" aria-labelledby="faq-t">
+      <div class="sec-head">
+        <h2 id="faq-t">Perguntas frequentes</h2>
+      </div>
+      <div class="narrow">
+        <details>
+          <summary>Preciso de experiência com ar-condicionado?</summary>
+          <p class="a">Não. As fichas foram feitas para quem está começando: cada uma tem passo a passo numerado, fotos reais e um quadro de consulta rápida. Se você sabe usar o controle remoto, consegue fazer o diagnóstico e a limpeza do filtro.</p>
+        </details>
+        <details>
+          <summary>O manual substitui a higienização profunda?</summary>
+          <p class="a">Não — e ele é honesto sobre isso. Higienização profunda mexe com serpentina, dreno interno e placa, é serviço de técnico e custa de R$ 179 a R$ 249. O manual cobre o diagnóstico e a limpeza segura do filtro, e te ensina a reconhecer exatamente quando o caso é de técnico — para você chamar sabendo o que está pagando.</p>
+        </details>
+        <details>
+          <summary>É seguro limpar o filtro em casa?</summary>
+          <p class="a">Sim, seguindo a sequência das fichas: desligar no disjuntor, retirar o filtro deslizando, lavar com água morna e detergente neutro e só recolocar depois de 100% seco. O que nunca se faz em casa também está marcado em destaque: nada de água dentro do aparelho, placa, serpentina ou gás.</p>
+        </details>
+        <details>
+          <summary>Serve para o meu aparelho?</summary>
+          <p class="a">O diagnóstico, o controle, a condensadora e a limpeza do filtro servem para os splits residenciais mais comuns (parede, hi-wall). Marcas mudam detalhes da tampa e do filtro — as fichas mostram as variações mais frequentes e sempre orientam conferir o manual do fabricante.</p>
+        </details>
+        <details>
+          <summary>Como recebo o material?</summary>
+          <p class="a">O acesso é digital e liberado logo após a confirmação do pagamento. Você pode consultar pelo celular, ao lado do aparelho, ou imprimir as fichas que mais usa.</p>
+        </details>
+        <details>
+          <summary>Existe garantia?</summary>
+          <p class="a">Sim. Você tem 7 dias para acessar, testar no seu aparelho e pedir reembolso, se não gostar.</p>
+        </details>
+      </div>
+    </section>
+
+    <footer>
+      <strong>© Ar Gelando de Novo. Todos os direitos reservados.</strong><br />
+      Conteúdo educativo. Procedimentos variam conforme o modelo e o fabricante: siga sempre o manual do seu aparelho. Desligue o disjuntor antes de qualquer limpeza. Gás refrigerante, placa eletrônica, serpentina e dreno interno são serviço exclusivo de técnico qualificado.
+    </footer>
+
+    <div class="lb" id="lightbox" role="dialog" aria-modal="true" aria-labelledby="lbTitle">
+      <div class="lb-box">
+        <img id="lbImg" alt="" />
+        <div class="lb-body">
+          <h3 id="lbTitle"></h3>
+          <p id="lbDesc"></p>
+          <button class="btn lb-close" type="button" id="lbClose">Fechar</button>
+        </div>
+      </div>
+    </div>
+    <script>
+      // Marquee: duplicate track content for a seamless loop
+      (function(){
+        var t = document.getElementById('marqueeTrack');
+        t.innerHTML += t.innerHTML;
+      })();
+
+      // Lightbox das fichas
+      (function(){
+        var lb = document.getElementById('lightbox'),
+            lbImg = document.getElementById('lbImg'),
+            lbTitle = document.getElementById('lbTitle'),
+            lbDesc = document.getElementById('lbDesc');
+        function open(card){
+          var img = card.querySelector('img');
+          lbImg.src = img.getAttribute('src');
+          lbImg.alt = img.getAttribute('alt') || '';
+          lbTitle.textContent = card.getAttribute('data-title') || '';
+          lbDesc.textContent = card.getAttribute('data-desc') || '';
+          lb.classList.add('open');
+          document.getElementById('lbClose').focus();
+        }
+        function close(){ lb.classList.remove('open'); }
+        document.querySelectorAll('.ficha').forEach(function(card){
+          card.addEventListener('click', function(){ open(card); });
+        });
+        document.getElementById('lbClose').addEventListener('click', close);
+        lb.addEventListener('click', function(e){ if(e.target === lb) close(); });
+        document.addEventListener('keydown', function(e){ if(e.key === 'Escape') close(); });
+      })();
+
+    </script>
+  </body>
+</html>
